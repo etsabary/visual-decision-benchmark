@@ -2,7 +2,11 @@
 
 [Current report](https://etsabary.github.io/visual-decision-benchmark/report.html) · [Repository overview](../README.md)
 
-## Current full comparison · October 30, 2026
+## Current full comparison · December 11, 2026
+
+[25 active routes on 200 questions each](releases/hosted_refresh_2026-12-11/report.html), with 26 complete historical measurements. [New route outcomes](releases/hosted_refresh_2026-12-11/model_outcomes.json), [category scores](releases/hosted_refresh_2026-12-11/family_scores.csv), and [answer-free timing and usage](releases/hosted_refresh_2026-12-11/timing_evidence.jsonl).
+
+## Previous full comparison · October 30, 2026
 
 [22 complete routes on 200 questions each](releases/native_updates_2026-10-30/report.html): 19 hosted decision models, two local models and one no-reasoning LLM reference. The prior 21 model records and partial LLM speed stops are unchanged.
 

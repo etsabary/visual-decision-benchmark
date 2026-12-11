@@ -1,14 +1,103 @@
 # Image-grounded System 1 decision benchmark
 
-The comparison contains **22 complete routes: 19 hosted decision models, two local models and GPT-6 Sol as a non-reasoning LLM reference**. Each complete route covers the same 200 first attempts across 20 categories. All 21 earlier records and three partial LLM speed stops are preserved.
-
-**D3 Ultra scored 148/200 (74.0%); Liquid d1.1 scored 144/200 (72.0%).** Both returned 200 usable native decisions and passed the two-second cumulative-median gate. Amos remains highest at 159/200 (79.5%), followed by Fastino GLiDE at 158 (79.0%) and the earlier D3 Turbo at 155 (77.5%). Sol retains 147 (73.5%). One overall answer is half a percentage point; these observed gaps do not establish a universal model ranking.
+The comparison contains **25 active complete routes on 200 questions each, including 21 hosted decision models, 2 local decision models and 2 reasoning-off LLM references**. Each route covers the same 20 categories. **GPT-6.1 Terra · no reasoning** leads the observed comparison at **187/200 (93.5%)**. There are 26 complete measurements across the active comparison and its archive. All 22 October 30 measurements and the earlier partial and single-image comparisons remain available.
 
 [Open the colour-coded report](https://etsabary.github.io/visual-decision-benchmark/report.html)
 
-![Accuracy, speed and cost](results/releases/native_updates_2026-10-30/overview.png)
+![Accuracy, speed and cost](results/releases/hosted_refresh_2026-12-11/overview.png)
 
-**Colour key:** blue `#16728c` = hosted decisions; purple `#7c3aed` = local CUDA (earlier runs: RTX 2060 6 GB); gold frame = adaptive AutoThink; pale yellow with transparency = LLM reference with reasoning off. Accuracy cells and speed/cost bands retain their fixed scales.
+**Colour key:** blue = hosted decisions, purple = local CUDA, gold frame = adaptive AutoThink, pale yellow = reasoning-off LLM references.
+
+## December 11 visual results
+
+| Route | Scope | Correct | Usable | Median / p95 | USD cost for scored calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GPT-6.1 Terra · no reasoning | Full 200-question run | 187/200 (93.5%) | 200/200 | 1,537 / 2,504 ms | $0.295817 |
+| SubQ Snap 1.3 | Full 200-question run | 158/200 (79.0%) | 200/200 | 580 / 1,440 ms | Unknown |
+| Drex Max v1.2 | Full 200-question run | 154/200 (77.0%) | 200/200 | 747 / 1,530 ms | ~$0.008607 |
+| Liquid d1.3-ultra | Full 200-question run | 153/200 (76.5%) | 200/200 | 539 / 1,103 ms | $0.012692 |
+
+The 200-question ranking includes only complete runs. The results above retain the denominator actually attempted for each route. A tilde marks a tariff estimate. An asterisk marks missing charge or estimate records. Unknown cost indicates unavailable monetary telemetry.
+
+[Current aggregate scores](results/releases/hosted_refresh_2026-12-11/summary.json) · [Leaderboard CSV](results/releases/hosted_refresh_2026-12-11/leaderboard.csv) · [Category scores CSV](results/releases/hosted_refresh_2026-12-11/family_scores.csv) · [Answer-free timing and usage](results/releases/hosted_refresh_2026-12-11/timing_evidence.jsonl)
+
+Among the new native routes, SubQ Snap 1.3 answered the most correctly (158/200). Liquid d1.3-ultra had the lowest median latency (539 ms). Each category contains ten questions, so one answer changes its category score by ten percentage points.
+
+Liquid d1.3-ultra takes the prior Ultra entry's place in the active ranking. Liquid d1-ultra's 149/200 remains in the version comparison and the [October 30 archive](https://etsabary.github.io/visual-decision-benchmark/native_updates_2026-10-30/report.html). Liquid d1.1 remains in the ranking as the standard-tier model.
+
+### GPT-6.1 Terra · no reasoning
+
+Its highest-scoring categories included Perspective and knowledge tracking (10/10) and Insufficient evidence (10/10). Its lowest scores were Visual rule application (7/10) and Navigation and planning (8/10).
+
+Compared with GPT-6 Sol — no reasoning on the same questions, the overall score changed by +40 correct. Median latency was 1,537 ms versus 1,637 ms in the earlier session.
+
+It answered 45 items that GPT-6 Sol — no reasoning missed, and missed 5 items that GPT-6 Sol — no reasoning got right.
+
+Reported cost for the 200 questions was $0.295817 versus $0.591634 for Sol.
+
+OpenRouter was pinned to OpenAI standard. The returned alias and catalogue-declared dated checkpoint are recorded separately.
+
+Exactly the same decoded-RGB lossless PNG variant and numeric 16-token answer contract as Sol. No tools.
+
+A separate postflight synthetic probe verified the third image itself and cost USD 0.000142. It is excluded from the scored run.
+
+OpenRouter API-reported USD charges.
+
+Explicit reported zero reasoning tokens and no dedicated reasoning content on every usable response.
+
+Synthetic input admission passed 5/5 checks.
+
+The route was OpenRouter · OpenAI standard · Chat Completions. It requested `openai/gpt-6.1-terra`. Returned identity was `openai/gpt-6.1-terra`.
+
+The provider catalogue declared `openai/gpt-6.1-terra-20261026` for that route.
+
+### SubQ Snap 1.3
+
+Its highest-scoring categories included Matching across images (10/10) and Insufficient evidence (10/10). Its lowest scores were Visual rule application (4/10) and Geometry, folding and fit (5/10).
+
+Actual charges unreported. The official model pricing page lists free while release notes list USD 0.04/M text and USD 0.08/M image input. Image-token split unreported.
+
+The route reported 0 native output-accounting tokens over 200 requests.
+
+Synthetic input admission passed 6/6 checks, including a check that targeted the third image.
+
+The route was https://api.subq.ai/v1/systemone. It requested `subq-snap-1.3`. Returned identity was `subq-snap-1.3`.
+
+### Drex Max v1.2
+
+Its highest-scoring categories included Interface state decisions (10/10) and Inspection against a reference (10/10). Its lowest scores were Rotation and reflection (4/10) and Visual rule application (4/10).
+
+The USD 0.00860668 scored estimate plus USD 0.00005544 in separate admission estimates exactly matched the aggregate existing-credit debit.
+
+Captured USD 0.04/M input-token tariff estimate, including image tokens. Per-request monetary charges unreported.
+
+The route reported 29,352 native output-accounting tokens over 200 requests.
+
+Synthetic input admission passed 6/6 checks, including a check that targeted the third image.
+
+The route was https://console.nace.ai/v1/systemone. It requested `drex-max-v1.2`. Returned identity was `drex-max-v1.2`.
+
+### Liquid d1.3-ultra
+
+Its highest-scoring categories included Inspection against a reference (10/10) and Image and text consistency (10/10). Its lowest scores were Visual rule application (3/10) and Navigation and planning (5/10).
+
+Compared with Liquid d1.1 on the same questions, the overall score changed by +9 correct. Median latency was 539 ms versus 425 ms in the earlier session.
+
+It answered 23 items that Liquid d1.1 missed, and missed 14 items that Liquid d1.1 got right.
+
+Compared with Liquid d1-ultra on the same questions, the overall score changed by +4 correct. Median latency was 539 ms versus 343 ms in the earlier session.
+
+OpenRouter API-reported USD charges. Missing values remain unknown.
+
+The route reported 0 native output-accounting tokens over 200 requests.
+
+Synthetic input admission passed 6/6 checks, including a check that targeted the third image.
+
+The route was https://openrouter.ai/api/alpha/decisions. It requested `liquid/d1.3-ultra`. Returned identity was `liquid/d1.3-ultra-20261130`.
+
+Terra used the exact lossless PNG inputs previously used by Sol. New native decision routes used the original reviewed PNG/JPEG files. Image order, question text, rules and choices stayed fixed. The response clock includes connection, upload and full response. Admission probes are outside scores and scored costs. All scored records are first attempts. Native output-token counts are accounting telemetry, with no independent attestation about internal generation.
+
+[Model outcomes](results/releases/hosted_refresh_2026-12-11/model_outcomes.json) · [Execution protocol](results/releases/hosted_refresh_2026-12-11/execution_protocol.json) · [Audit](results/releases/hosted_refresh_2026-12-11/audit_receipt.json)
 
 ## New:177 single-image questions · October 29
 
@@ -36,7 +125,7 @@ Turion did not pass image-binding probes on the tested endpoint and has no image
 
 **Joey-1 scored 94/200 (47.0%)**, with **457 / 368 / 1,009 ms mean / median / p95**. All 200 first attempts returned usable native decisions. OpenRouter reported **$0.00234504 for 200 questions**, or **$0.01172520 per 1,000**. Five separate image-binding probes cost $0.00001722. The model reported one output-token counter per native decision; it returned no prose or reasoning trace.
 
-Attribute binding and set logic scored **9/10**; sequential visual state tracking and insufficient evidence each scored **7/10**. Geometry and folding scored **2/10**. Navigation, visual rules, constraint satisfaction, causal decisions and perspective each scored **3/10**. Each category contains ten questions. Amos, Fastino and D3 Turbo retain the three highest full-bank scores.
+Attribute binding and set logic scored **9/10**; sequential visual state tracking and insufficient evidence each scored **7/10**. Geometry and folding scored **2/10**. Navigation, visual rules, constraint satisfaction, causal decisions and perspective each scored **3/10**. Each category contains ten questions. Amos, Fastino and D3 Turbo held the three highest full-bank scores in the October 30 release.
 
 **Clairic remains a partial extraction-interface screen: 9/20 (45.0%)**, with **608 / 469 / 1,122 ms mean / median / p95**. One returned number was outside the supplied option IDs, reaching the agreed 5% unusable-output stop at 20 attempts. Its reported cost was **$0.00238230 for those 20 calls**. It has no full-bank score and no row in the 200-question ranking. [The labelled compatibility record](results/releases/native_updates_2026-10-30/clairic.html) preserves its measurements.
 
@@ -45,12 +134,15 @@ Both routes passed five synthetic checks of image pixels and image order before 
 ## Overall results
 
 | Model | Type / inputs | Correct / 200 | Accuracy | Usable | Mean | Median | p95 | 200 cost / basis | Cost / 1,000 | Date |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| GPT-6.1 Terra · no reasoning | LLM reference · reasoning off · PNG | 187/200 | 93.5% | 200/200 | 1635 ms | 1537 ms | 2504 ms | $0.295817 | $1.479085 | 2026-12-11 |
 | Amos 1 Large | Hosted decision · original PNG/JPEG | 159/200 | 79.5% | 200/200 | 381 ms | 340 ms | 630 ms | Free access† | Free access† | 2026-10-20 |
 | Fastino GLiDE | Hosted decision · original PNG/JPEG | 158/200 | 79.0% | 200/200 | 719 ms | 359 ms | 1950 ms | ~$0.007673 | ~$0.038363 | 2026-10-23 |
+| SubQ Snap 1.3 | Hosted decision · original PNG/JPEG | 158/200 | 79.0% | 200/200 | 685 ms | 580 ms | 1440 ms | Unknown | Unknown | 2026-12-11 |
 | d3-turbo | Hosted decision · original PNG/JPEG | 155/200 | 77.5% | 200/200 | 510 ms | 431 ms | 975 ms | Free access† | Free access† | 2026-10-20 |
+| Drex Max v1.2 | Hosted decision · original PNG/JPEG | 154/200 | 77.0% | 200/200 | 847 ms | 747 ms | 1530 ms | ~$0.008607 | ~$0.043033 | 2026-12-11 |
+| Liquid d1.3-ultra | Hosted decision · original PNG/JPEG | 153/200 | 76.5% | 200/200 | 616 ms | 539 ms | 1103 ms | $0.012692 | $0.063462 | 2026-12-11 |
 | Perplexity Decider v1.2 | Hosted decision · original PNG/JPEG | 152/200 | 76.0% | 200/200 | 573 ms | 476 ms | 970 ms | $0.004316 | $0.021582 | 2026-10-20 |
-| Liquid d1-ultra | Hosted decision · original PNG/JPEG | 149/200 | 74.5% | 200/200 | 393 ms | 343 ms | 727 ms | $0.012692 | $0.063462 | 2026-10-20 |
 | D3 Ultra | Hosted decision · original PNG/JPEG | 148/200 | 74.0% | 200/200 | 451 ms | 361 ms | 752 ms | Free access† | Free access† | 2026-10-27 |
 | kettei-fat | Hosted decision · original PNG/JPEG | 147/200 | 73.5% | 200/200 | 467 ms | 410 ms | 775 ms | $0.002131 | $0.010655 | 2026-10-20 |
 | GPT-6 Sol — no reasoning | LLM reference · reasoning off · PNG | 147/200 | 73.5% | 200/200 | 1787 ms | 1637 ms | 3028 ms | $0.591634 | $2.958170 | 2026-10-25 |
@@ -106,7 +198,7 @@ Five synthetic probes per route checked red/blue recognition, reversed pair orde
 
 The [new timing/usage evidence](results/releases/native_updates_2026-10-27/october27_timing_evidence.jsonl), [model metadata](results/releases/native_updates_2026-10-27/october27_model_metadata.json) and [execution protocol](results/releases/native_updates_2026-10-27/october27_execution_protocol.json) are answer-free. Scores were reconciled offline with the existing revision-bound private key. Public exports can verify coverage, timing and arithmetic, but cannot independently reproduce private-key correctness.
 
-## Why Sol is the strongest non-reasoning-capable LLM reference
+## Why Sol was selected as the October 25 reasoning-off LLM reference
 
 **Sol was the highest-scoring non-reasoning-capable general LLM in our completed text comparison: 1,143/1,342 (85.2%).** The other selected text references scored 1,109 for Opus 5, 1,070 for Sonnet 5.5 and 967 for Qwen3.8-Max. That is the measured basis for selecting Sol as the strongest—or “smartest”—non-reasoning-capable LLM reference here. The selection claim is bounded to those four tested configurations on the text bank; its image score is measured separately.
 
@@ -186,7 +278,7 @@ The earlier exclusions remain: Respan Span-02 stopped after 21 questions at a 2,
 
 Fastino's earlier image result remains 158/200, with **719/359/1950 ms** mean/median/p95 and **~$0.00767264** for 200 questions, or **~$0.0383632 per 1,000**. The tilde marks reported token usage times the captured tariff, not monetary receipts. Perplexity Decider v1.2 remains 152/200 at $0.00431642 for 200; kettei-fat remains 147/200 at $0.00213102. Amos and d3 used free public access, which is not a permanent production tariff.
 
-Fastino retained 10/10 on sequential state tracking, interfaces and reference inspection; navigation was 5/10. Amos scored 8/10 on perspective/knowledge tracking versus Fastino's 6/10. Jev 1.13 and 1.14 retain 142/200 and 141/200, each with five rejected images. No earlier failures, scores or timings were removed. Fastino's separate text lead does not make it the image leader.
+Fastino retained 10/10 on sequential state tracking, interfaces and reference inspection; navigation was 5/10. Amos scored 8/10 on perspective/knowledge tracking versus Fastino's 6/10. Jev 1.13 and 1.14 retain 142/200 and 141/200, each with five rejected images. No earlier failures, scores or timings were removed. Fastino led the earlier text comparison and placed second in the October 30 image comparison.
 
 ## Limits and reproducibility
 
@@ -197,13 +289,13 @@ The frozen external answer key stayed outside inference. Offline checks reproduc
 
 ## Results by named category
 
-![Named category scores, part 1](results/releases/native_updates_2026-10-30/abilities_1.png)
+![Named category scores, part 1](results/releases/hosted_refresh_2026-12-11/abilities_1.png)
 
-![Named category scores, part 2](results/releases/native_updates_2026-10-30/abilities_2.png)
+![Named category scores, part 2](results/releases/hosted_refresh_2026-12-11/abilities_2.png)
 
-![Named category scores, part 3](results/releases/native_updates_2026-10-30/abilities_3.png)
+![Named category scores, part 3](results/releases/hosted_refresh_2026-12-11/abilities_3.png)
 
-![Named category scores, part 4](results/releases/native_updates_2026-10-30/abilities_4.png)
+![Named category scores, part 4](results/releases/hosted_refresh_2026-12-11/abilities_4.png)
 
 ## What the categories test
 
@@ -228,6 +320,6 @@ The frozen external answer key stayed outside inference. Offline checks reproduc
 - **[V19 Perspective and knowledge tracking](data/questions/V19.md)**: Apply line-of-sight constraints or track what an observer has seen.
 - **[V20 Insufficient evidence](data/questions/V20.md)**: Recognize when the image cannot determine the requested answer.
 
-[Aggregate results](results/releases/native_updates_2026-10-27/summary.json) · [Category CSV](results/releases/native_updates_2026-10-27/family_scores.csv) · [New timing/usage](results/releases/native_updates_2026-10-27/october27_timing_evidence.jsonl) · [Audit](results/releases/native_updates_2026-10-27/audit_receipt.json) · [New method](documents/OCTOBER27_UPDATES.md)
+[October 27 aggregate results](results/releases/native_updates_2026-10-27/summary.json) · [October 27 category CSV](results/releases/native_updates_2026-10-27/family_scores.csv) · [October 27 timing and usage](results/releases/native_updates_2026-10-27/october27_timing_evidence.jsonl) · [Audit](results/releases/native_updates_2026-10-27/audit_receipt.json) · [October 27 method](documents/OCTOBER27_UPDATES.md)
 
 [Questions and sources](data/questions/README.md) · [Gallery](docs/gallery.html) · [Attribution](documents/THIRD_PARTY_NOTICES.md) · [Local method](documents/LOCAL_IMAGE_RUNS.md)
