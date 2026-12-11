@@ -1,0 +1,29 @@
+{
+  "release": "hosted_refresh_2026-12-11",
+  "created_date_toronto": "2026-12-11",
+  "complete_models": 25,
+  "measured_complete_models": 26,
+  "new_first_attempts": 800,
+  "prior_summary_sha256": "8be277a0c6dcf59770f5affa3296a14357b45e3d2920a9861ccee0fc6e91c328",
+  "artifacts": {
+    "abilities_1.png": "7d84c2bf5f461229ce20d4dfcfc4bf3fce678e2a322ca4307f83d440294451a7",
+    "abilities_1.svg": "cd45f4fac9852a2a3d08981ad3f2f03d8424e12f1f464c32459d7e625a95c0f7",
+    "abilities_2.png": "e37c231208b347c3e60616bd0d0f5e0d654fdc53a94b6a52c86c702452b1be00",
+    "abilities_2.svg": "ed8e2b72cb12866022d96ab96323386e8bd165087707934e0e5bca96a09efbb2",
+    "abilities_3.png": "cbc2e76be53b687d37f39bdad43ea8f2329b291021f36216cfa79f44a17e3cf9",
+    "abilities_3.svg": "77da28a2af18cc13e4ff92ddeb9764d859a207143d76f08fd91e91e308b7ea5a",
+    "abilities_4.png": "923b245d86893877c11bc2b9d219f7c86b5184341b91808f66eb12fd9c2ee5c2",
+    "abilities_4.svg": "fccd072e5e68b82414e207a34ef85b8683b9d629e8e6a4e4352b7df27852cc28",
+    "analysis.md": "2c7d0dcfe1ddf0f2f9ef661bf9d1a3f88a10d23f1a805fd580b9bb7b2df025b0",
+    "audit_receipt.json": "4dff9badd406f40d50c65fea530e7ddf4d4261733b3ef0916e37f80189f861c9",
+    "execution_protocol.json": "98642e31985e8da5db56b202147417f6a34286bfb90efa6a7b74ac52c8017956",
+    "family_scores.csv": "d46f154bcb67541d5e11b946daaf5f5415453cfcb3cd52dbdb6a56d016931094",
+    "leaderboard.csv": "1f54cf4a01e2a08d1b80cb408248e9b5f0e098eee60cdd38ada8a914c8ed238c",
+    "model_outcomes.json": "93d9bc0b3337dade3f839a16a6518273082d78b2ae1f6269cb8fb52c656f8198",
+    "overview.png": "e665f68ab8c043ccadcc38203f44b1f5c1c7b29c4fbf4bba60374d3b050d364e",
+    "overview.svg": "d90b5224e63c39184448da3e4192bb26dbff9d07dd60c981c2945a8500868766",
+    "report.html": "1e177858dec0b2afbb81b45de91dc4ca7baeedd7e7305f5907673cc5cc546880",
+    "summary.json": "f77645b919cd421aecc20fd6697a4c452e01e501ade902e758e800985434d52c",
+    "timing_evidence.jsonl": "2c1fd9ae4370fce64b9f9d2f964a1b9a606326cf7599f60afcb3308df1642ade"
+  }
+}

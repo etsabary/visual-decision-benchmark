@@ -1,0 +1,18 @@
+{
+  "publication_approved": true,
+  "source_files_sha256": {
+    "publication_input.json": "104a7b8283c596a259c5730f8979487681ef6195f02b4462bedd7972cfd0ceaf",
+    "timing_evidence.jsonl": "63bd4b6c02b73ef62312ced2a4c8bbeeccb47bcde75bb10bb998a000bc27c944"
+  },
+  "approval_sha256": "6e9f87f8e6060e4dfff44f4b8df6bff01fecaba80f010a7194eb026d17755c75",
+  "base_summary_sha256": "8be277a0c6dcf59770f5affa3296a14357b45e3d2920a9861ccee0fc6e91c328",
+  "scored_first_attempts": 800,
+  "route_first_attempts": {
+    "terra61": 200,
+    "snap13": 200,
+    "drex12": 200,
+    "liquid13": 200
+  },
+  "private_scoring_scope": "Aggregate accuracy reconciled against frozen labels and captured first attempts before publication.",
+  "offline_public_check": "Verify coverage, image bindings, timing/cost totals, publication safety and preserved historical aggregates."
+}

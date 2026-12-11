@@ -19,6 +19,12 @@ def historical(path):
  if rel not in manifest['files']:return path
  saved=b.ARCHIVE/rel;assert b.digest(saved)==manifest['files'][rel]['sha256'];return saved
 
+def october30_landing():
+ rel='docs/report.html';archive=b.ROOT/'results/archives/presentation_before_december11_2026'
+ manifest=archive/'manifest.json'
+ if not manifest.exists():return b.ROOT/rel
+ path=archive/rel;assert b.digest(path)==b.load(manifest)['files'][rel];return path
+
 def validate():
  s=b.load(b.DEST/'summary.json');old=b.load(b.OLD/'summary.json');c=b.load(b.DEST/'clairic_compatibility.json')
  assert (len(s['models']),s['complete_routes'],s['hosted_model_count'],s['complete_first_attempt_cases'])==(22,22,19,4400)
@@ -45,7 +51,7 @@ def validate():
  assert len(list(csv.DictReader((b.DEST/'family_scores.csv').open())))==440
  from build_image_site import build
  build()
- for path,base in [(b.ROOT/'docs/report.html',b.ROOT/'_site'),(b.DEST/'report.html',b.ROOT/'_site'/b.NAME)]:
+ for path,base in [(october30_landing(),b.ROOT/'_site'),(b.DEST/'report.html',b.ROOT/'_site'/b.NAME)]:
   text=path.read_text();p=Page();p.feed(text);assert p.rows==s['rank_order'] and len(p.cells)==440
   assert all(t in text for t in ['22 complete routes','Joey-1','94/200','Clairic','9/20','177','✦','#d97706','#7c3aed'])
   for cell in p.cells:assert int(cell['data-correct'])==s['models'][cell['data-model-id']]['families'][cell['data-family']]['correct']

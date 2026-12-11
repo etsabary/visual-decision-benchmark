@@ -38,6 +38,8 @@ def build():
     if subset.exists():shutil.copytree(subset,out/subset.name,dirs_exist_ok=True)
     october30=ROOT/'results/releases/native_updates_2026-10-30'
     if october30.exists():shutil.copytree(october30,out/october30.name,dirs_exist_ok=True)
+    december11=ROOT/'results/releases/hosted_refresh_2026-12-11'
+    if december11.exists():shutil.copytree(december11,out/december11.name,dirs_exist_ok=True)
     # Keep original public URLs without copying newly nested images a second
     # time under data/. Only the original data files are website data exports.
     data=out/'data';data.mkdir(exist_ok=True)
