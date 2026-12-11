@@ -37,6 +37,7 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -48,8 +49,36 @@ jobs:
       - run: python3 scripts/build_image_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: upload
         with:
           path: _site
+      - name: Wait for the uploaded Pages artifact
+        shell: bash
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          : "${PAGES_ARTIFACT_ID:?Upload did not report an artifact ID}"
+          artifacts="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"
+          was_visible=false
+          for attempt in {1..12}; do
+            if ids=$(gh api "$artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id') &&
+                [[ "$ids" == "$PAGES_ARTIFACT_ID" ]]; then
+              # Allow the deployment service to catch up with the REST list.
+              if [[ "$was_visible" == true ]]; then
+                exit 0
+              fi
+              was_visible=true
+            else
+              was_visible=false
+            fi
+            if [[ "$attempt" -lt 12 ]]; then
+              sleep 5
+            fi
+          done
+          echo "::error::The uploaded Pages bundle did not appear consistently in the artifact list."
+          exit 1
       - name: Deploy report
         id: deployment
         uses: actions/deploy-pages@v4
