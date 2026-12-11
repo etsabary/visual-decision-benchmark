@@ -252,7 +252,7 @@
     }
   },
   "current_files": {
-    ".github/workflows/image-release.yml": "457b8cbbd92d486eafa94d6660563acdad249b0674392480f3865d4736d47c50",
+    ".github/workflows/image-release.yml": "fdf3284e0f40cb3a689dc1eb2bc9cbf00ec05a2d3954cbfb161b40422456a999",
     ".gitignore": "82032b90ae383a970b73ad0f92ac555ad0e6e0b65b3c25a48538b8749cecac8a",
     "CITATION.cff": "60c645b114e0db4791bb6787990dd0dd51c93c7c5c63439a478ffbf85d9d55ef",
     "README.md": "ef4a3e7d1587e461d8129d82198be9282ea3269b29bbe8ab8152605161f0a244",
